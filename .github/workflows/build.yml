@@ -45,7 +45,7 @@ jobs:
           S=$R/values/styles.xml
           sed -i 's#Theme.AppCompat.DayNight.NoActionBar#Theme.AppCompat.Light.NoActionBar#g' $S
           sed -i 's#<item name="windowNoTitle">true</item>#<item name="windowNoTitle">true</item><item name="android:statusBarColor">\#FFFFFF</item><item name="android:navigationBarColor">\#FFFFFF</item><item name="android:windowLightStatusBar">true</item><item name="android:windowLightNavigationBar">true</item>#' $S
-          sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA" />\n    <application#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <application#' android/app/src/main/AndroidManifest.xml
       - name: Native bars bridge
         run: |
           mkdir -p android/app/src/main/java/com/clinictel/app
